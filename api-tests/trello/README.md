@@ -30,7 +30,7 @@ The steps depend on each other, so they run in order.
    export TRELLO_TOKEN="your token"
    ```
 
-3. From the top folder of the repository, run `npm install` once, then `npm run test:api`.
+3. From the top folder of the repository, run `npm install` once, then `npm run test:trello`.
 
 The run creates one private board in your account and deletes it at the end. If a run stops early, you may need to delete the board yourself. Its name starts with "Test Board to delete".
 

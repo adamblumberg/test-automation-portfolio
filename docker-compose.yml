@@ -1,0 +1,35 @@
+# Starts the app under test: Planka, an open-source project board.
+# The version is fixed so that a new release can't change the tests' results.
+# Nothing is saved to disk, so removing the containers gives you a clean start.
+services:
+  planka:
+    image: ghcr.io/plankanban/planka:2.3.1
+    ports:
+      - "127.0.0.1:3000:1337"
+    environment:
+      BASE_URL: http://localhost:3000
+      DATABASE_URL: postgresql://postgres@postgres/planka
+      # Throwaway values. This copy only ever runs on your computer or in the pipeline.
+      SECRET_KEY: for-local-tests-only-do-not-use-anywhere-real
+      DEFAULT_ADMIN_EMAIL: demo@demo.demo
+      DEFAULT_ADMIN_PASSWORD: demo
+      DEFAULT_ADMIN_NAME: Demo Admin
+      DEFAULT_ADMIN_USERNAME: demo
+      # Planka normally blocks an account after 10 sign-ins a minute, which would
+      # fail tests that are run several times in a row.
+      AUTH_RATE_LIMIT_MAX_PER_IP: 1000
+      AUTH_RATE_LIMIT_MAX_PER_IDENTIFIER: 1000
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: planka
+      POSTGRES_HOST_AUTH_METHOD: trust
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d planka"]
+      interval: 2s
+      timeout: 5s
+      retries: 30

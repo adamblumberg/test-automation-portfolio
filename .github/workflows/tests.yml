@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  planka:
+    name: Type check and Planka tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Check types
+        run: npm run typecheck
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Start Planka
+        run: docker compose up --detach --wait --wait-timeout 180
+
+      - name: Run the tests
+        run: npm test
+
+      - name: Show Planka's log if something failed
+        if: failure()
+        run: docker compose logs planka
+
+      - name: Save the test report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 14

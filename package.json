@@ -4,11 +4,17 @@
   "private": true,
   "description": "Hands-on test automation samples by Adam Blumberg",
   "scripts": {
-    "test:ui": "playwright test",
-    "test:api": "node api-tests/trello/run.js"
+    "app:start": "docker compose up --detach --wait",
+    "app:stop": "docker compose down",
+    "test": "playwright test --project=planka",
+    "test:store": "playwright test --project=store",
+    "test:trello": "node api-tests/trello/run.js",
+    "typecheck": "tsc"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
-    "newman": "^6.2.1"
+    "@types/node": "^24.19.5",
+    "newman": "^6.2.1",
+    "typescript": "^7.1.2"
   }
 }

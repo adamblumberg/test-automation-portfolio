@@ -43,7 +43,7 @@ The first start downloads Planka, so it takes longer. While it is running, you c
 
 ## The pipeline
 
-It runs on every pull request and every change to the main branch. If a step fails, the steps after it are skipped and the run turns red.
+It runs on every pull request and every change to the main branch. If the type check or Planka's start fails, the tests don't run and the run turns red.
 
 1. **Check types:** catches coding mistakes before anything slow starts.
 2. **Start Planka:** a fresh, empty copy at a fixed version.
@@ -54,6 +54,10 @@ It runs on every pull request and every change to the main branch. If a step fai
 
 - All browser tests run in Chromium only.
 - The demo store checks use a [public site](https://ecommerce-playground.lambdatest.io/) that can change at any time. Six of them open a page by its address and check the heading. They don't test the menus that lead there.
+
+## AI help
+
+I use AI tools in this repository. Claude wrote the first version of the setup, the pipeline and the two sign-in tests. It also rewrote my earlier demo store checks and the script that runs the Trello workflow. Commits made with Claude name it as co-author.
 
 ## Earlier work
 
